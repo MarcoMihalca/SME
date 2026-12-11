@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro" data-theme="dark">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,11 +7,11 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('sme_theme_v2') || localStorage.getItem('sme_theme_v1');
-        if (saved === 'light') {
-          document.documentElement.removeAttribute('data-theme');
-        } else {
+        var saved = localStorage.getItem('sme_theme_v3');
+        if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
         }
       } catch (e) {}
     })();
@@ -559,7 +559,7 @@
         <path d="m6.34 17.66-1.41 1.41"></path>
         <path d="m19.07 4.93-1.41 1.41"></path>
       </svg>
-      <span id="theme-toggle-label">Noapte</span>
+      <span id="theme-toggle-label">Zi</span>
     </button>
   </div>
 
@@ -653,7 +653,7 @@
 
   <script>
     (function () {
-      const THEME_KEY = 'sme_theme_v2';
+      const THEME_KEY = 'sme_theme_v3';
       const themeBtn = document.getElementById('btn-theme-toggle');
       const themeLbl = document.getElementById('theme-toggle-label');
 

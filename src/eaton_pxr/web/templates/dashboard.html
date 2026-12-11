@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro" data-theme="dark">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,11 +7,11 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('sme_theme_v2');
-        if (saved === 'light') {
-          document.documentElement.removeAttribute('data-theme');
-        } else {
+        var saved = localStorage.getItem('sme_theme_v3');
+        if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
         }
       } catch (e) {}
     })();
@@ -2274,7 +2274,7 @@ let chainModalDismissedLocally = false;
 let resetRowOpenUserId = null;
 let confirmDeleteUserId = null;
 
-const THEME_STORAGE_KEY = 'sme_theme_v2';
+const THEME_STORAGE_KEY = 'sme_theme_v3';
 const STORAGE_KEY = 'eaton_pxr_ui_prefs_v3';
 
 function hasPerm(perm) {
@@ -2438,16 +2438,16 @@ async function logoutUser() {
    2. PREFERINȚE UI (PER UTILIZATOR) & MOD SIMPLU / AVANSAT
    ========================================================================= */
 function getDefaultUiConfig() {
-  let storedTheme = 'dark';
+  let storedTheme = 'light';
   try {
-    if (localStorage.getItem(THEME_STORAGE_KEY) === 'light') storedTheme = 'light';
+    if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') storedTheme = 'dark';
   } catch (e) {}
   return {
     viewMode: 'simple',
     historyWindow: 60,
     soundEnabled: true,
     theme: storedTheme,
-    themeVersion: 2
+    themeVersion: 3
   };
 }
 
@@ -2457,7 +2457,7 @@ function sanitizeUiConfig(raw) {
   const def = getDefaultUiConfig();
   if (!raw || typeof raw !== 'object') return def;
   let resolvedTheme = def.theme;
-  if (raw.themeVersion === 2 && (raw.theme === 'dark' || raw.theme === 'light')) {
+  if (raw.themeVersion === 3 && (raw.theme === 'dark' || raw.theme === 'light')) {
     resolvedTheme = raw.theme;
   }
   return {
@@ -2465,7 +2465,7 @@ function sanitizeUiConfig(raw) {
     historyWindow: [30, 60, 120].includes(Number(raw.historyWindow)) ? Number(raw.historyWindow) : 60,
     soundEnabled: raw.soundEnabled !== undefined ? Boolean(raw.soundEnabled) : true,
     theme: resolvedTheme,
-    themeVersion: 2
+    themeVersion: 3
   };
 }
 
