@@ -2624,13 +2624,13 @@
                 <span class="ledger-label">Rol asignat</span>
                 <span class="ledger-readout mono" id="acct-role">-</span>
               </div>
-              <div class="ledger-row">
+              <div class="ledger-row" style="grid-template-columns:1fr;gap:4px;">
                 <span class="ledger-label">Cont creat la</span>
-                <span class="ledger-readout mono" style="font-size:0.88rem;" id="acct-created">-</span>
+                <span class="ledger-readout mono" style="font-size:0.9rem;text-align:left;" id="acct-created">-</span>
               </div>
-              <div class="ledger-row">
+              <div class="ledger-row" style="grid-template-columns:1fr;gap:4px;">
                 <span class="ledger-label">Ultima autentificare</span>
-                <span class="ledger-readout mono" style="font-size:0.88rem;" id="acct-last-login">-</span>
+                <span class="ledger-readout mono" style="font-size:0.9rem;text-align:left;" id="acct-last-login">-</span>
               </div>
               <div class="ledger-row" style="grid-template-columns:1fr;">
                 <span class="ledger-label">Permisiuni active (RBAC)</span>
@@ -4545,7 +4545,7 @@ function renderUsersTable(users) {
         <td><strong>${escapeHtml(u.username)}</strong>${isSelf ? ' <span class="sheet-meta">(tu)</span>' : ''}</td>
         <td>${roleBadge}</td>
         <td>${stateBadge}</td>
-        <td class="mono">${escapeHtml(u.last_login_at || '—')}</td>
+        <td class="mono">${escapeHtml(formatIsoToLocal(u.last_login_at))}</td>
         <td>
           <div class="row-actions">
             <button type="button" class="btn btn-sm" ${isSelf ? 'disabled title="Nu îți poți modifica propriul rol"' : ''} onclick="adminPatchUser(${u.id}, { role: '${nextRole}' })">
@@ -4651,7 +4651,7 @@ function renderAuditTable(logs) {
   }
   tbody.innerHTML = logs.map(l => `
     <tr>
-      <td class="mono">${escapeHtml(l.timestamp)}</td>
+      <td class="mono">${escapeHtml(formatIsoToLocal(l.timestamp))}</td>
       <td><strong>${escapeHtml(l.actor)}</strong></td>
       <td class="mono">${escapeHtml(l.action)}</td>
       <td class="mono">${escapeHtml(l.target || '—')}</td>
@@ -4726,6 +4726,14 @@ document.getElementById('change-pw-form').addEventListener('submit', async (even
   }
 });
 
+function formatIsoToLocal(ts) {
+  if (!ts || ts === '—') return '—';
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return String(ts);
+  const pad = n => String(n).padStart(2, '0');
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
 function populateProfileView() {
   if (!currentUser) return;
   document.getElementById('rail-username').textContent = currentUser.username;
@@ -4735,8 +4743,8 @@ function populateProfileView() {
 
   document.getElementById('acct-username').textContent = currentUser.username;
   document.getElementById('acct-role').textContent = currentUser.role;
-  document.getElementById('acct-created').textContent = currentUser.created_at || '—';
-  document.getElementById('acct-last-login').textContent = currentUser.last_login_at || '—';
+  document.getElementById('acct-created').textContent = formatIsoToLocal(currentUser.created_at);
+  document.getElementById('acct-last-login').textContent = formatIsoToLocal(currentUser.last_login_at);
 
   const permsList = document.getElementById('account-perms-list');
   permsList.innerHTML = Array.from(userPermissions).map(
