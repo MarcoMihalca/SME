@@ -1724,7 +1724,16 @@
       color: var(--ink);
       font-size: 0.83rem;
       font-family: var(--font-mono);
-      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+      color-scheme: light;
+      transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    [data-theme="dark"] .period-field input {
+      color-scheme: dark;
+    }
+
+    .period-controls .btn {
+      height: 36px;
     }
 
     .period-field input:focus {
@@ -1765,11 +1774,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
     }
 
     .kpi-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
@@ -1807,9 +1816,9 @@
       line-height: 1.35;
     }
 
-    .kpi-sub.ok { color: var(--ok); font-weight: 600; }
-    .kpi-sub.warn { color: var(--warn); font-weight: 600; }
-    .kpi-sub.danger { color: var(--danger); font-weight: 600; }
+    .kpi-sub.ok { color: var(--ok-ink); font-weight: 600; }
+    .kpi-sub.warn { color: var(--warn-ink); font-weight: 600; }
+    .kpi-sub.danger { color: var(--danger-ink); font-weight: 600; }
 
     .power-triphase-grid {
       display: grid;
@@ -1876,7 +1885,7 @@
       stroke-linecap: round;
       stroke-dasharray: 490.09;
       stroke-dashoffset: 490.09;
-      transition: stroke-dashoffset 450ms var(--ease), stroke 250ms var(--ease);
+      transition: stroke-dashoffset 450ms var(--ease-out), stroke 250ms var(--ease-out);
     }
 
     .donut-center {
@@ -1955,7 +1964,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      transition: border-color 150ms var(--ease), background 150ms var(--ease);
+      transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
     }
 
     .tri-cell:hover {
@@ -3472,6 +3481,9 @@ function toggleDemoChartStream() {
     demoStreamTimer = null;
     demoHistoryBuffer = [];
     demoSimulateOvercurrent = false;
+    demoAccumulatedKwh = 0;
+    energyPeriodBaselineKwh = null;
+    lastEnergyTotalKwh = null;
     btn.textContent = 'Mod Demo Live';
     btn.classList.remove('btn-warn');
     if (ocBtn) {
@@ -3488,6 +3500,9 @@ function toggleDemoChartStream() {
   btn.classList.add('btn-warn');
   if (ocBtn) ocBtn.classList.remove('hidden');
   demoHistoryBuffer = [];
+  demoAccumulatedKwh = 0;
+  energyPeriodBaselineKwh = null;
+  lastEnergyTotalKwh = null;
 
   const pushDemoPoint = (sendFetch = true) => {
     const now = new Date();
@@ -3916,7 +3931,6 @@ function resetEnergyPeriodBaseline() {
   } else {
     energyPeriodBaselineKwh = 0;
   }
-  demoAccumulatedKwh = 0;
   if (lastTelemetrySuiteArgs) {
     renderEnergyTelemetrySuite(...lastTelemetrySuiteArgs);
   }
