@@ -292,6 +292,30 @@ def create_database(db_path: Optional[str] = None) -> None:
                 details="Administrator inițial creat automat",
             )
 
+            default_std_user = (
+                os.environ.get("SME_DEFAULT_USER_NAME", "GribAlexandru").strip()
+                or "GribAlexandru"
+            )
+            default_std_pass = os.environ.get(
+                "SME_DEFAULT_USER_PASSWORD", "AlexandruGrib21!"
+            )
+            if default_std_user.lower() != default_user.lower():
+                u_salt_hex, u_hash_hex = hash_password(default_std_pass)
+                cursor.execute(
+                    """
+                    INSERT INTO users (username, salt, password_hash, role, is_active, created_at)
+                    VALUES (?, ?, ?, 'user', 1, ?)
+                    """,
+                    (default_std_user, u_salt_hex, u_hash_hex, now_iso),
+                )
+                _insert_audit_in_tx(
+                    conn,
+                    actor="system",
+                    action="seed_user",
+                    target=default_std_user,
+                    details="Utilizator standard inițial creat automat",
+                )
+
 
 def register_user(
     username: str,

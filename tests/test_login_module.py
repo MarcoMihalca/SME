@@ -30,9 +30,10 @@ class TestLoginDatabase(unittest.TestCase):
     def test_create_database_seeds_admin_and_is_idempotent(self) -> None:
         database.create_database(db_path=self.db_path)
         users = database.get_users(db_path=self.db_path)
-        self.assertEqual(len(users), 1)
-        self.assertEqual(users[0][1], "admin")
-        self.assertEqual(users[0][2], "admin")
+        self.assertEqual(len(users), 2)
+        by_name = {u[1]: u[2] for u in users}
+        self.assertEqual(by_name.get("admin"), "admin")
+        self.assertEqual(by_name.get("GribAlexandru"), "user")
 
         user, msg, status = database.authenticate_user(
             "admin", "Admin123!", db_path=self.db_path
@@ -41,6 +42,13 @@ class TestLoginDatabase(unittest.TestCase):
         self.assertIsNotNone(user)
         self.assertEqual(user["role"], "admin")
         self.assertIn("reușită", msg)
+
+        std_user, _, std_status = database.authenticate_user(
+            "GribAlexandru", "AlexandruGrib21!", db_path=self.db_path
+        )
+        self.assertEqual(std_status, 200)
+        self.assertIsNotNone(std_user)
+        self.assertEqual(std_user["role"], "user")
 
     def test_legacy_five_column_schema_migrates_cleanly(self) -> None:
         legacy_path = os.path.join(self.tmpdir.name, "legacy.db")

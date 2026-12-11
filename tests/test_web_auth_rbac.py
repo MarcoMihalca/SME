@@ -193,7 +193,7 @@ class TestWebAuthAndRbac(unittest.TestCase):
         st_list, _, raw_list = admin.request("GET", "/api/users")
         self.assertEqual(st_list, 200)
         users_list = json.loads(raw_list.decode("utf-8"))["users"]
-        self.assertEqual(len(users_list), 2)
+        self.assertEqual(len(users_list), 3)
         for u in users_list:
             self.assertNotIn("salt", u)
             self.assertNotIn("password_hash", u)
