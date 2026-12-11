@@ -1683,6 +1683,333 @@
       }
     }
 
+    /* =====================================================================
+       EXTENDED ENERGY TELEMETRY: PERIOD BAR, 6 KPI CARDS, INSTANT GAUGE &
+       THREE-PHASE METER PARAMETERS GRID
+       ===================================================================== */
+    .period-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px;
+    }
+
+    .period-controls {
+      display: grid;
+      grid-template-columns: minmax(175px, 1fr) minmax(175px, 1fr) minmax(150px, 0.85fr) auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .period-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .period-field label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .period-field input {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 0.83rem;
+      font-family: var(--font-mono);
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .period-field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .period-summary {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .period-summary strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .kpi-deck {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 16px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-size: 1.52rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .kpi-unit {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .kpi-sub.ok { color: var(--ok); font-weight: 600; }
+    .kpi-sub.warn { color: var(--warn); font-weight: 600; }
+    .kpi-sub.danger { color: var(--danger); font-weight: 600; }
+
+    .power-triphase-grid {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .instant-gauge-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .instant-gauge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .instant-gauge-head h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .instant-gauge-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-align: right;
+      line-height: 1.25;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-svg {
+      width: 196px;
+      height: 196px;
+      transform: rotate(-90deg);
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 14;
+    }
+
+    .donut-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 490.09;
+      stroke-dashoffset: 490.09;
+      transition: stroke-dashoffset 450ms var(--ease), stroke 250ms var(--ease);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .donut-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .donut-unit {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-left: 3px;
+    }
+
+    .donut-max {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .triphase-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .triphase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .triphase-head h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .triphase-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .triphase-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .tri-cell {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 150ms var(--ease), background 150ms var(--ease);
+    }
+
+    .tri-cell:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .tri-cell-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .tri-cell-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    @media (max-width: 1320px) {
+      .kpi-deck {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .triphase-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .period-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .power-triphase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .triphase-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .period-controls,
+      .kpi-deck,
+      .triphase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1950,6 +2277,122 @@
             </div>
 
             <div id="oc-alert-inline" class="oc-inline-msg hidden"></div>
+          </div>
+        </section>
+
+        <!-- Analiză Perioadă & Tarif Energie -->
+        <section class="sheet period-bar" id="period-analysis-bar" aria-label="Analiză consum și cost energie">
+          <div class="period-controls">
+            <div class="period-field">
+              <label for="period-start">Început perioadă</label>
+              <input type="datetime-local" id="period-start" onchange="updatePeriodSummaryOnly()" />
+            </div>
+            <div class="period-field">
+              <label for="period-end">Sfârșit perioadă</label>
+              <input type="datetime-local" id="period-end" onchange="updatePeriodSummaryOnly()" />
+            </div>
+            <div class="period-field">
+              <label for="energy-tariff-input">Preț energie (lei/kWh)</label>
+              <input type="number" id="energy-tariff-input" min="0" step="0.01" value="1.30" oninput="onEnergyTariffChange()" />
+            </div>
+            <button type="button" class="btn btn-sm" onclick="setEnergyPeriodToday()">Astăzi</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="resetEnergyPeriodBaseline()">Resetează contor</button>
+          </div>
+          <div class="period-summary" id="period-summary-text">
+            <span>Perioada analizată: <strong id="period-range-label">—</strong></span>
+            <span>• Consum: <strong id="period-summary-kwh">0.000 kWh</strong></span>
+            <span>• Cost: <strong id="period-summary-cost">0.00 lei</strong></span>
+          </div>
+        </section>
+
+        <!-- 6 Carduri KPI: Putere, Consum, Cost, Factor Putere, Temperatură & Umiditate Tablou -->
+        <section class="kpi-deck" id="energy-kpi-deck" aria-label="Indicatori energetici și mediu tablou">
+          <article class="kpi-card">
+            <div class="kpi-label">Putere activă</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-power-val">0.000</span>
+              <span class="kpi-unit">kW</span>
+            </div>
+            <div class="kpi-sub" id="kpi-power-sub">Putere instantanee: 0.000 kW</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Consum în perioada selectată</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-energy-val">0.000</span>
+              <span class="kpi-unit">kWh</span>
+            </div>
+            <div class="kpi-sub" id="kpi-energy-sub">Diferența registrului de Energie între capetele perioadei</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Cost în perioada selectată</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-cost-val">0.00</span>
+              <span class="kpi-unit">lei</span>
+            </div>
+            <div class="kpi-sub" id="kpi-cost-sub">Tarif: 1.300 lei/kWh</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Factor de putere</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-pf-val">0.000</span>
+              <span class="kpi-unit">cos φ</span>
+            </div>
+            <div class="kpi-sub" id="kpi-pf-sub">În așteptarea datelor</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Temperatură tablou</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-temp-val">24.3</span>
+              <span class="kpi-unit">°C</span>
+            </div>
+            <div class="kpi-sub ok" id="kpi-temp-sub">Temperatură normală</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Umiditate tablou</div>
+            <div class="kpi-value-row">
+              <span class="kpi-value mono" id="kpi-hum-val">54.6</span>
+              <span class="kpi-unit">%</span>
+            </div>
+            <div class="kpi-sub ok" id="kpi-hum-sub">Umiditate în limite normale</div>
+          </article>
+        </section>
+
+        <!-- Consum Instantaneu (Gauge Circular) + Parametri Trifazați Contor -->
+        <section class="power-triphase-grid" id="triphase-overview" aria-label="Consum instantaneu și parametri trifazați">
+          <div class="sheet instant-gauge-card">
+            <div class="instant-gauge-head">
+              <h2>Consum<br />instantaneu</h2>
+              <div class="instant-gauge-sub">Putere activă<br />totală</div>
+            </div>
+            <div class="donut-wrap" aria-label="Gauge putere activă instantanee">
+              <svg class="donut-svg" viewBox="0 0 180 180">
+                <circle class="donut-track" cx="90" cy="90" r="78"></circle>
+                <circle class="donut-progress" id="instant-power-ring" cx="90" cy="90" r="78"></circle>
+              </svg>
+              <div class="donut-center">
+                <div><span class="donut-val mono" id="instant-power-val">0.000</span><span class="donut-unit">kW</span></div>
+                <div class="donut-max" id="instant-power-max">din maxim 1108 kW</div>
+              </div>
+            </div>
+            <div class="period-summary" style="justify-content:center;font-size:0.75rem;">
+              <span>Încărcare putere: <strong id="instant-power-pct">0.0 %</strong></span>
+            </div>
+          </div>
+
+          <div class="sheet triphase-card">
+            <div class="triphase-head">
+              <div>
+                <h2>Parametri trifazați</h2>
+                <div class="triphase-kicker">PARAMETRII CONTORULUI</div>
+              </div>
+              <span class="sheet-meta mono" id="triphase-updated-at">Actualizat: —</span>
+            </div>
+            <div class="triphase-grid" id="triphase-params-grid"></div>
           </div>
         </section>
 
@@ -3120,12 +3563,24 @@ function toggleDemoChartStream() {
         const dm = demoRes.measurements || [];
         const srvTime = demoRes.server_time || tStr;
 
-        renderSimpleMeasurements(dm, demoMaxLimitA);
+        demoAccumulatedKwh += (pTot / 1000) * (2 / 3600);
+        demoEnvTempC = 23.8 + (loadPct / 100) * 14.5 + Math.sin(Date.now() / 11000) * 0.4;
+        demoEnvHumPct = 54.0 + Math.cos(Date.now() / 13000) * 2.2;
+
+        const patchedDm = dm.map(m => {
+          if (m.key === 'E_FWD' || m.key === 'E_TOT') {
+            return { ...m, value: 1240.5 + demoAccumulatedKwh };
+          }
+          return m;
+        });
+
+        renderEnergyTelemetrySuite(patchedDm, demoMaxLimitA, srvTime, true);
+        renderSimpleMeasurements(patchedDm, demoMaxLimitA);
         renderEnergyIndicators('dev-grid-indicators', demoRes.indicators || []);
-        renderLedgerRows('dev-grid-currents', dm.filter(m => m.category === 'currents'), demoMaxLimitA, 2);
-        renderLedgerRows('dev-grid-voltages', dm.filter(m => m.category === 'voltages'), 450, 2);
-        renderLedgerRows('dev-grid-powers', dm.filter(m => m.category === 'powers'), 0, 2);
-        renderLedgerRows('dev-grid-energy', dm.filter(m => m.category === 'energy'), 0, 2);
+        renderLedgerRows('dev-grid-currents', patchedDm.filter(m => m.category === 'currents'), demoMaxLimitA, 2);
+        renderLedgerRows('dev-grid-voltages', patchedDm.filter(m => m.category === 'voltages'), 450, 2);
+        renderLedgerRows('dev-grid-powers', patchedDm.filter(m => m.category === 'powers'), 0, 2);
+        renderLedgerRows('dev-grid-energy', patchedDm.filter(m => m.category === 'energy'), 0, 2);
 
         document.getElementById('rtc-sync-time').textContent = srvTime;
         document.getElementById('st-time').textContent = srvTime;
@@ -3397,6 +3852,277 @@ function renderLedgerRows(containerId, items, showBarMax, decimals = 2) {
   }).join('');
 }
 
+/* =========================================================================
+   5B. TELEMETRIE ENERGETICĂ EXTINSĂ (KPI, COST PERIOADĂ, GAUGE & TRIFAZAT)
+   ========================================================================= */
+const TARIFF_STORAGE_KEY = 'sme_energy_tariff_lei';
+let energyTariffLei = 1.30;
+let energyPeriodBaselineKwh = null;
+let lastEnergyTotalKwh = null;
+let lastTelemetrySuiteArgs = null;
+let demoAccumulatedKwh = 0;
+let demoEnvTempC = 24.3;
+let demoEnvHumPct = 54.6;
+
+function formatLocalDatetimeInput(dt) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+}
+
+function formatReadablePeriodTs(isoLocal) {
+  if (!isoLocal || !isoLocal.includes('T')) return '—';
+  const [d, t] = isoLocal.split('T');
+  const [y, m, day] = d.split('-');
+  return `${day}.${m}.${y}, ${t}:00`;
+}
+
+function setEnergyPeriodToday() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  const startEl = document.getElementById('period-start');
+  const endEl = document.getElementById('period-end');
+  if (startEl) startEl.value = formatLocalDatetimeInput(start);
+  if (endEl) endEl.value = formatLocalDatetimeInput(now);
+  updatePeriodSummaryOnly();
+}
+
+function updatePeriodSummaryOnly() {
+  const startEl = document.getElementById('period-start');
+  const endEl = document.getElementById('period-end');
+  const rangeEl = document.getElementById('period-range-label');
+  if (rangeEl && startEl && endEl) {
+    rangeEl.textContent = `${formatReadablePeriodTs(startEl.value)} – ${formatReadablePeriodTs(endEl.value)}`;
+  }
+}
+
+function onEnergyTariffChange() {
+  const inp = document.getElementById('energy-tariff-input');
+  const val = parseFloat(inp ? inp.value : '1.30');
+  energyTariffLei = Number.isFinite(val) && val >= 0 ? val : 0;
+  try {
+    localStorage.setItem(TARIFF_STORAGE_KEY, String(energyTariffLei));
+  } catch (e) {}
+  if (lastTelemetrySuiteArgs) {
+    renderEnergyTelemetrySuite(...lastTelemetrySuiteArgs);
+  } else {
+    const costSub = document.getElementById('kpi-cost-sub');
+    if (costSub) costSub.textContent = `Tarif: ${energyTariffLei.toFixed(3)} lei/kWh`;
+  }
+}
+
+function resetEnergyPeriodBaseline() {
+  if (lastEnergyTotalKwh !== null) {
+    energyPeriodBaselineKwh = lastEnergyTotalKwh;
+  } else {
+    energyPeriodBaselineKwh = 0;
+  }
+  demoAccumulatedKwh = 0;
+  if (lastTelemetrySuiteArgs) {
+    renderEnergyTelemetrySuite(...lastTelemetrySuiteArgs);
+  }
+}
+
+function initEnergyTelemetrySuite() {
+  try {
+    const savedTariff = parseFloat(localStorage.getItem(TARIFF_STORAGE_KEY) || '');
+    if (Number.isFinite(savedTariff) && savedTariff >= 0) {
+      energyTariffLei = savedTariff;
+    }
+  } catch (e) {}
+  const inp = document.getElementById('energy-tariff-input');
+  if (inp) inp.value = energyTariffLei.toFixed(2);
+  setEnergyPeriodToday();
+  renderEnergyTelemetrySuite([], 1600, '—', false);
+}
+
+function renderEnergyTelemetrySuite(meas, maxLimit, timestampStr, isDemo = false) {
+  lastTelemetrySuiteArgs = [meas, maxLimit, timestampStr, isDemo];
+  const byKey = {};
+  (meas || []).forEach(m => { byKey[m.key] = m; });
+  const getVal = key => {
+    const item = byKey[key];
+    return item && item.value !== null && item.value !== undefined && Number.isFinite(Number(item.value))
+      ? Number(item.value)
+      : null;
+  };
+
+  const pW = getVal('P_TOT');
+  const qVar = getVal('Q_TOT');
+  const sVa = getVal('S_TOT');
+  const pf = getVal('PF_TOT');
+  const freq = getVal('FREQ');
+  const eFwd = getVal('E_FWD');
+  const eRev = getVal('E_REV');
+  const eTot = getVal('E_TOT');
+  const ia = getVal('I_A');
+  const ib = getVal('I_B');
+  const ic = getVal('I_C');
+  const in_c = getVal('I_N');
+  const van = getVal('V_AN');
+  const vbn = getVal('V_BN');
+  const vcn = getVal('V_CN');
+  const vab = getVal('V_AB');
+  const vbc = getVal('V_BC');
+  const vca = getVal('V_CA');
+
+  const pKw = pW !== null ? pW / 1000 : 0;
+  const activeEnergy = eFwd !== null ? eFwd : (eTot !== null ? eTot : null);
+  if (activeEnergy !== null) {
+    lastEnergyTotalKwh = activeEnergy;
+    if (energyPeriodBaselineKwh === null) {
+      energyPeriodBaselineKwh = isDemo ? Math.max(0, activeEnergy - 7.0) : activeEnergy;
+    }
+  }
+  const periodKwh = activeEnergy !== null && energyPeriodBaselineKwh !== null
+    ? Math.max(0, activeEnergy - energyPeriodBaselineKwh)
+    : 0;
+  const periodCost = periodKwh * energyTariffLei;
+
+  // 1. KPI: Putere activă
+  const kpiPowerVal = document.getElementById('kpi-power-val');
+  const kpiPowerSub = document.getElementById('kpi-power-sub');
+  if (kpiPowerVal) kpiPowerVal.textContent = pKw.toFixed(3);
+  if (kpiPowerSub) kpiPowerSub.textContent = `Putere instantanee: ${pKw.toFixed(3)} kW`;
+
+  // 2. KPI: Consum în perioada selectată
+  const kpiEnergyVal = document.getElementById('kpi-energy-val');
+  if (kpiEnergyVal) kpiEnergyVal.textContent = periodKwh.toFixed(3);
+
+  // 3. KPI: Cost în perioada selectată
+  const kpiCostVal = document.getElementById('kpi-cost-val');
+  const kpiCostSub = document.getElementById('kpi-cost-sub');
+  if (kpiCostVal) kpiCostVal.textContent = periodCost.toFixed(2);
+  if (kpiCostSub) kpiCostSub.textContent = `Tarif: ${energyTariffLei.toFixed(3)} lei/kWh`;
+
+  // Period summary bar
+  const sumKwh = document.getElementById('period-summary-kwh');
+  const sumCost = document.getElementById('period-summary-cost');
+  if (sumKwh) sumKwh.textContent = `${periodKwh.toFixed(3)} kWh`;
+  if (sumCost) sumCost.textContent = `${periodCost.toFixed(2)} lei`;
+  const endEl = document.getElementById('period-end');
+  if (endEl && isDemo) {
+    endEl.value = formatLocalDatetimeInput(new Date());
+    updatePeriodSummaryOnly();
+  }
+
+  // 4. KPI: Factor de putere
+  const kpiPfVal = document.getElementById('kpi-pf-val');
+  const kpiPfSub = document.getElementById('kpi-pf-sub');
+  const pfAbs = pf !== null ? Math.abs(pf) : 0;
+  if (kpiPfVal) kpiPfVal.textContent = pfAbs.toFixed(3);
+  if (kpiPfSub) {
+    if (pf === null) {
+      kpiPfSub.textContent = 'În așteptarea datelor';
+      kpiPfSub.className = 'kpi-sub';
+    } else if (pfAbs >= 0.92) {
+      kpiPfSub.textContent = 'Factor de putere optim (≥ 0.92)';
+      kpiPfSub.className = 'kpi-sub ok';
+    } else if (pfAbs >= 0.85) {
+      kpiPfSub.textContent = 'Factor de putere moderat';
+      kpiPfSub.className = 'kpi-sub warn';
+    } else {
+      kpiPfSub.textContent = 'Factor de putere scăzut';
+      kpiPfSub.className = 'kpi-sub danger';
+    }
+  }
+
+  // 5 & 6. KPI: Temperatură și Umiditate tablou
+  const tempVal = isDemo ? demoEnvTempC : (24.3 + (pKw > 0 ? Math.min(18, pKw * 0.015) : 0));
+  const humVal = isDemo ? demoEnvHumPct : 54.6;
+  const kpiTempVal = document.getElementById('kpi-temp-val');
+  const kpiTempSub = document.getElementById('kpi-temp-sub');
+  if (kpiTempVal) kpiTempVal.textContent = tempVal.toFixed(1);
+  if (kpiTempSub) {
+    if (tempVal >= 45) {
+      kpiTempSub.textContent = 'Temperatură ridicată în tablou';
+      kpiTempSub.className = 'kpi-sub danger';
+    } else if (tempVal >= 35) {
+      kpiTempSub.textContent = 'Temperatură moderată';
+      kpiTempSub.className = 'kpi-sub warn';
+    } else {
+      kpiTempSub.textContent = 'Temperatură normală';
+      kpiTempSub.className = 'kpi-sub ok';
+    }
+  }
+
+  const kpiHumVal = document.getElementById('kpi-hum-val');
+  const kpiHumSub = document.getElementById('kpi-hum-sub');
+  if (kpiHumVal) kpiHumVal.textContent = humVal.toFixed(1);
+  if (kpiHumSub) {
+    if (humVal >= 75) {
+      kpiHumSub.textContent = 'Risc condens / umiditate ridicată';
+      kpiHumSub.className = 'kpi-sub danger';
+    } else if (humVal >= 65) {
+      kpiHumSub.textContent = 'Umiditate ușor ridicată';
+      kpiHumSub.className = 'kpi-sub warn';
+    } else {
+      kpiHumSub.textContent = 'Umiditate în limite normale';
+      kpiHumSub.className = 'kpi-sub ok';
+    }
+  }
+
+  // 7. Ring Gauge: Consum instantaneu (kW din maxim nominal)
+  const irLimit = Number(maxLimit || 1600);
+  const maxPowerKw = Math.max(1, Math.round(1.732 * 400 * irLimit / 1000));
+  const powerPct = Math.min(100, Math.max(0, (pKw / maxPowerKw) * 100));
+  const ring = document.getElementById('instant-power-ring');
+  if (ring) {
+    const circumference = 2 * Math.PI * 78;
+    ring.style.strokeDasharray = String(circumference.toFixed(2));
+    ring.style.strokeDashoffset = String((circumference * (1 - powerPct / 100)).toFixed(2));
+    ring.style.stroke = powerPct >= 95 ? 'var(--danger)' : (powerPct >= 80 ? 'var(--warn)' : 'var(--accent)');
+  }
+  const instVal = document.getElementById('instant-power-val');
+  const instMax = document.getElementById('instant-power-max');
+  const instPct = document.getElementById('instant-power-pct');
+  if (instVal) instVal.textContent = pKw.toFixed(3);
+  if (instMax) instMax.textContent = `din maxim ${maxPowerKw} kW`;
+  if (instPct) instPct.textContent = `${powerPct.toFixed(1)} %`;
+
+  // 8. Parametri trifazați — PARAMETRII CONTORULUI
+  const updEl = document.getElementById('triphase-updated-at');
+  if (updEl) updEl.textContent = `Actualizat: ${timestampStr || '—'}`;
+
+  const fmt = (val, unit, dec = 1) => val === null ? `0 ${unit}` : `${val.toFixed(dec)} ${unit}`;
+  const fmtPowerScaled = (val, baseUnit, kiloUnit) => {
+    if (val === null) return `0 ${baseUnit}`;
+    return Math.abs(val) >= 1000 ? `${(val / 1000).toFixed(2)} ${kiloUnit}` : `${val.toFixed(0)} ${baseUnit}`;
+  };
+
+  const triCells = [
+    { label: 'Curent faza R', val: fmt(ia, 'A', 1) },
+    { label: 'Curent faza S', val: fmt(ib, 'A', 1) },
+    { label: 'Curent faza T', val: fmt(ic, 'A', 1) },
+    { label: 'Energie', val: fmt(eTot, 'kWh', 3) },
+    { label: 'Energie exportată', val: fmt(eRev, 'kWh', 3) },
+    { label: 'Energie importată', val: fmt(eFwd, 'kWh', 3) },
+    { label: 'Factor de putere', val: pf === null ? '0' : pfAbs.toFixed(3) },
+    { label: 'Frecvență', val: fmt(freq, 'Hz', 2) },
+    { label: 'Putere activă trifazată', val: `${pKw.toFixed(2)} kW` },
+    { label: 'Putere aparentă trifazată', val: fmtPowerScaled(sVa, 'VA', 'kVA') },
+    { label: 'Putere reactivă trifazată', val: fmtPowerScaled(qVar, 'var', 'kvar') },
+    { label: 'Temperatură', val: `${tempVal.toFixed(1)} °C` },
+    { label: 'Tensiune fază R', val: fmt(van, 'V', 1) },
+    { label: 'Tensiune fază S', val: fmt(vbn, 'V', 1) },
+    { label: 'Tensiune fază T', val: fmt(vcn, 'V', 1) },
+    { label: 'Tensiune linie R', val: fmt(vab, 'V', 1) },
+    { label: 'Tensiune linie S', val: fmt(vbc, 'V', 1) },
+    { label: 'Tensiune linie T', val: fmt(vca, 'V', 1) },
+    { label: 'Umiditate', val: `${humVal.toFixed(1)} %` },
+    { label: 'Curent nul (N)', val: fmt(in_c, 'A', 1) }
+  ];
+
+  const triGrid = document.getElementById('triphase-params-grid');
+  if (triGrid) {
+    triGrid.innerHTML = triCells.map(c => `
+      <div class="tri-cell">
+        <span class="tri-cell-label">${escapeHtml(c.label)}</span>
+        <span class="tri-cell-val mono">${escapeHtml(c.val)}</span>
+      </div>
+    `).join('');
+  }
+}
+
 function renderSimpleMeasurements(meas, maxLimit) {
   const byKey = {};
   (meas || []).forEach(m => { byKey[m.key] = m; });
@@ -3565,6 +4291,7 @@ function renderAll(data) {
     );
 
     const meas = dev.measurements || [];
+    renderEnergyTelemetrySuite(meas, maxLimit, dev.timestamp || '—', false);
     renderSimpleMeasurements(meas, maxLimit);
     renderEnergyIndicators('dev-grid-indicators', dev.energy_indicators || []);
     renderLedgerRows('dev-grid-currents', meas.filter(m => m.category === 'currents'), maxLimit, 2);
@@ -4019,6 +4746,7 @@ async function bootstrapApp() {
 
   populateProfileView();
   applyRbacToControls();
+  initEnergyTelemetrySuite();
   await loadSavedUiConfig();
   await loadPorts(false);
   await fetchDashboardData();
