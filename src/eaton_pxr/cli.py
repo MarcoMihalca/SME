@@ -7,6 +7,7 @@ unde utilizatorul poate vedea și selecta portul USB (COM) din interfața grafic
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from typing import Optional
@@ -134,10 +135,20 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Fișierul CSV în care se salvează automat citirile (implicit: pxr25_log.csv)",
     )
     parser.add_argument(
+        "--host",
+        default=os.environ.get("HOST", "127.0.0.1"),
+        help="Adresa de ascultare pentru Dashboard-ul Web (implicit: env HOST sau 127.0.0.1)",
+    )
+    parser.add_argument(
         "--web-port",
         type=int,
-        default=8080,
-        help="Portul HTTP pentru Dashboard-ul Web (implicit: 8080)",
+        default=int(os.environ.get("PORT", "8080")),
+        help="Portul HTTP pentru Dashboard-ul Web (implicit: env PORT sau 8080)",
+    )
+    parser.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="Nu deschide automat browserul la pornirea Dashboard-ului Web",
     )
     parser.add_argument(
         "--list-ports",
@@ -174,12 +185,14 @@ def run_cli(argv: Optional[list[str]] = None) -> int:
     if not args.console:
         from .web.server import run_dashboard_server
 
+        open_browser = (not args.no_browser) and (not os.environ.get("RENDER"))
         run_dashboard_server(
             config=config,
             csv_exporter=csv_exporter,
-            host="127.0.0.1",
+            host=args.host,
             port=args.web_port,
             interval_sec=args.watch if args.watch > 0 else 2.0,
+            open_browser=open_browser,
         )
         return 0
 
